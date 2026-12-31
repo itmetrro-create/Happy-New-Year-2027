@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090c20">
+<title>Happy New Year 2027 – A Special Wish For You</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script id="clock-data" type="application/json">{{ clock | tojson }}</script>
+<script defer src="{{ url_for('static', filename='js/countdown.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/fireworks.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<div class="ambient" aria-hidden="true"></div>
+<header class="topbar"><div class="brand"><span>✦</span> Prince Gupta <span class="brand-separator">/</span> New Year</div><button class="sound" type="button" id="music" data-has-music="{{ 'yes' if has_music else 'no' }}" aria-pressed="false">♫ <span>Music off</span></button><input type="file" id="audio-file" accept="audio/*" hidden></header>
+<main>
+<section class="hero" aria-labelledby="hero-heading">
+<p class="eyebrow"><span class="spark">✦</span> A NEW BEGINNING <span class="spark">✦</span></p>
+<h1 id="hero-heading"><span id="hero-title">Countdown to</span><strong>2027<span class="year-star">✧</span></strong></h1>
+<p class="hero-copy" id="hero-copy">A new year, a new beginning, a thousand new dreams.</p>
+<div class="countdown" role="timer" aria-label="Countdown to New Year in India">
+<div class="time-card"><strong id="days">00</strong><span>Days</span></div><div class="time-card"><strong id="hours">00</strong><span>Hours</span></div><div class="time-card"><strong id="minutes">00</strong><span>Minutes</span></div><div class="time-card"><strong id="seconds">00</strong><span>Seconds</span></div>
+</div>
+<p class="timezone"><i></i><span id="clock-label">1 JAN 2027 · 12:00 AM IST</span></p>
+</section>
+<section class="wish-panel" aria-labelledby="wish-heading">
+<div class="gift" aria-hidden="true"><span class="ribbon">✦</span><span class="gift-lid"></span><span class="gift-box"></span></div>
+<h2 id="wish-heading">A little wish, just for you.</h2>
+<p class="intro">Enter your name to unwrap a special New Year Shayari.</p>
+<form id="wish-form">
+<label for="name">Your name</label>
+<div class="form-row"><input id="name" name="name" autocomplete="given-name" required maxlength="100" placeholder="e.g. Your full name"><button class="primary" id="submit" type="submit">Reveal my wish <span>✦</span></button></div>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<article id="greeting" class="greeting" hidden tabindex="-1" aria-label="Your New Year greeting">
+<div class="greeting-decoration" aria-hidden="true">✧ &nbsp; ✦ &nbsp; ✧</div>
+<p class="greeting-type" id="greeting-type"></p>
+<h3 id="recipient"></h3>
+<p id="shayari" lang="hi"></p>
+<div class="signature"><span>With best wishes,</span><strong>Prince Gupta ❤️</strong></div>
+<div class="greeting-decoration" aria-hidden="true">✧ &nbsp; ✦ &nbsp; ✧</div>
+</article>
+<div class="actions" id="actions" hidden>
+<button id="copy" type="button">▣ Copy Shayari</button><button id="share" type="button">↗ Share on WhatsApp</button><button id="download" type="button">↓ Download PNG</button><button id="another" type="button">↻ Another name</button>
+</div>
+</section>
+</main>
+<footer>Made with <span>♥</span> by Prince Gupta <span class="brand-separator">·</span> 2027</footer>
+</body>
+</html>

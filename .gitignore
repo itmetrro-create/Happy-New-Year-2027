@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+data/*.db
+data/*.db-*
+data/*
+!data/shayari.txt
+static/audio/celebration.mp3
